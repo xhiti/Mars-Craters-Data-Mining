@@ -38,15 +38,17 @@ interface. The repository was renamed from `Mars-Craters-Data-Mining` to `mars-c
 - Command-line interface: `mars-crater-analysis profile` and `mars-crater-analysis run`, with
   every sample rule as an option. Results are written as CSV tables, a JSON document, a Markdown
   summary, PNG figures and, optionally, one Excel workbook.
-- Effect sizes for every test (r², η², Cramér's V) and robustness checks: Levene's test, Welch's
-  ANOVA, the Kruskal-Wallis test and Spearman's ρ.
+- Effect sizes for the correlation (r²), the omnibus ANOVA (η²) and the chi-square test
+  (Cramér's V), and robustness checks: Levene's test, Welch's ANOVA, the Kruskal-Wallis test and
+  Spearman's ρ.
 - Confidence intervals for Pearson's r and for every Tukey difference.
 - Formal moderation tests: an equal-slopes F test and an equal-correlations χ² test.
 - Catalogue validation: columns, types, unique identifiers, coordinates on the planet, positive
   diameters.
 - 85 tests (98% coverage). Every statistic is cross-checked against `statsmodels` or the
   textbook formula, and the published results are pinned.
-- Reference results in `docs/reference/`, regenerated with `make reference` and checked in CI.
+- Reference results in `docs/reference/`, regenerated with `make reference`. CI checks that the
+  reference tables match a fresh run.
 - Documentation: `docs/data.md`, `docs/methodology.md`, this changelog and an MIT licence for
   the code.
 - GitHub Actions: lint, tests on Python 3.11 and 3.13, and a full run on the published data.
