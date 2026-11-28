@@ -1,0 +1,424 @@
+{
+  "version": "2.0.0",
+  "spec": {
+    "min_layers": 1,
+    "max_diameter_km": 100.0,
+    "max_depth_km": 3.0,
+    "deep_threshold_km": 1.0,
+    "band_edges": [
+      -90.0,
+      -45.0,
+      0.0,
+      45.0,
+      90.0
+    ],
+    "alpha": 0.05
+  },
+  "profile": {
+    "craters": 384343,
+    "named_craters": 987,
+    "quadrangles": 30,
+    "latitude_range": [
+      -86.7,
+      85.702
+    ],
+    "longitude_range": [
+      -179.997,
+      179.997
+    ],
+    "diameter_km": {
+      "min": 1.0,
+      "median": 1.53,
+      "max": 1164.22
+    },
+    "depth": {
+      "measured": 76804,
+      "not_measured": 307529,
+      "negative": 10,
+      "max_km": 4.95,
+      "measured_share_below_3_km": 0.03268109088042879,
+      "measured_share_from_3_km": 0.8371798885479932
+    },
+    "with_layered_ejecta": 19731,
+    "with_ejecta_class": 44625
+  },
+  "selection": [
+    {
+      "step": "All craters in the catalogue",
+      "craters": 384343,
+      "excluded": 0
+    },
+    {
+      "step": "At least 1 ejecta layer",
+      "craters": 19731,
+      "excluded": 364612
+    },
+    {
+      "step": "Depth measured (depth > 0)",
+      "craters": 18067,
+      "excluded": 1664
+    },
+    {
+      "step": "Depth ≤ 3 km",
+      "craters": 18065,
+      "excluded": 2
+    },
+    {
+      "step": "Diameter ≤ 100 km",
+      "craters": 18065,
+      "excluded": 0
+    }
+  ],
+  "summary": [
+    {
+      "variable": "diameter_km",
+      "n": 18065,
+      "mean": 8.275785220038749,
+      "std": 6.035265658638547,
+      "min": 1.1,
+      "q1": 4.57,
+      "median": 6.44,
+      "q3": 9.7,
+      "max": 82.02
+    },
+    {
+      "variable": "depth_km",
+      "n": 18065,
+      "mean": 0.520416274564074,
+      "std": 0.375213319132862,
+      "min": 0.01,
+      "q1": 0.2,
+      "median": 0.49,
+      "q3": 0.75,
+      "max": 2.62
+    },
+    {
+      "variable": "latitude",
+      "n": 18065,
+      "mean": -1.223422972598948,
+      "std": 37.140289014742436,
+      "min": -82.135,
+      "q1": -30.194,
+      "median": -3.662,
+      "q3": 28.438,
+      "max": 80.473
+    },
+    {
+      "variable": "longitude",
+      "n": 18065,
+      "mean": 5.945242845280928,
+      "std": 100.96133366901606,
+      "min": -179.986,
+      "q1": -72.378,
+      "median": 7.302,
+      "q3": 92.781,
+      "max": 179.991
+    }
+  ],
+  "correlation": {
+    "x": "diameter_km",
+    "y": "depth_km",
+    "alpha": 0.05,
+    "n": 18065,
+    "pearson_r": 0.7145968898131662,
+    "pearson_p": 0.0,
+    "ci_low": 0.7073857402838777,
+    "ci_high": 0.7216592993405682,
+    "r_squared": 0.5106487149306503,
+    "spearman_rho": 0.6694502709437277,
+    "spearman_p": 0.0,
+    "slope": 0.044426589653934555,
+    "intercept": 0.15275136052931615,
+    "slope_stderr": 0.0003235916305921223,
+    "intercept_stderr": 0.003314422502858798,
+    "residual_std": 0.26248266949101007
+  },
+  "anova": {
+    "response": "depth_km",
+    "factor": "latitude_band",
+    "alpha": 0.05,
+    "groups": [
+      {
+        "latitude_band": "90°S–45°S",
+        "n": 2368,
+        "mean": 0.276389358108108,
+        "std": 0.290518983345175,
+        "median": 0.17
+      },
+      {
+        "latitude_band": "45°S–0°",
+        "n": 7191,
+        "mean": 0.649801140314282,
+        "std": 0.346163116789876,
+        "median": 0.62
+      },
+      {
+        "latitude_band": "0°–45°N",
+        "n": 6227,
+        "mean": 0.588789144050104,
+        "std": 0.348597545859783,
+        "median": 0.56
+      },
+      {
+        "latitude_band": "45°N–90°N",
+        "n": 2279,
+        "mean": 0.178903027643703,
+        "std": 0.272295752783266,
+        "median": 0.08
+      }
+    ],
+    "f_statistic": 1685.669410587855,
+    "df_between": 3,
+    "df_within": 18061,
+    "p_value": 0.0,
+    "eta_squared": 0.21874757466412537,
+    "levene_statistic": 264.8639739209951,
+    "levene_p": 3.072735292231515e-168,
+    "welch_statistic": 2093.8354209739346,
+    "welch_df_between": 3.0,
+    "welch_df_within": 6888.660695240255,
+    "welch_p": 0.0,
+    "kruskal_statistic": 5398.989703574216,
+    "kruskal_p": 0.0,
+    "pairwise": [
+      {
+        "index": 0,
+        "group_a": "90°S–45°S",
+        "group_b": "45°S–0°",
+        "mean_difference": 0.373411782206174,
+        "ci_low": 0.353221581243797,
+        "ci_high": 0.39360198316855,
+        "p_adjusted": 5.603e-12,
+        "significant": true
+      },
+      {
+        "index": 1,
+        "group_a": "90°S–45°S",
+        "group_b": "0°–45°N",
+        "mean_difference": 0.312399785941996,
+        "ci_low": 0.291826078355752,
+        "ci_high": 0.33297349352824,
+        "p_adjusted": 5.603e-12,
+        "significant": true
+      },
+      {
+        "index": 2,
+        "group_a": "90°S–45°S",
+        "group_b": "45°N–90°N",
+        "mean_difference": -0.097486330464405,
+        "ci_low": -0.12249227300572,
+        "ci_high": -0.07248038792309,
+        "p_adjusted": 5.603e-12,
+        "significant": true
+      },
+      {
+        "index": 3,
+        "group_a": "45°S–0°",
+        "group_b": "0°–45°N",
+        "mean_difference": -0.061011996264177,
+        "ci_low": -0.075763276747264,
+        "ci_high": -0.046260715781091,
+        "p_adjusted": 5.603e-12,
+        "significant": true
+      },
+      {
+        "index": 4,
+        "group_a": "45°S–0°",
+        "group_b": "45°N–90°N",
+        "mean_difference": -0.470898112670578,
+        "ci_low": -0.491382740917778,
+        "ci_high": -0.450413484423379,
+        "p_adjusted": 5.603e-12,
+        "significant": true
+      },
+      {
+        "index": 5,
+        "group_a": "0°–45°N",
+        "group_b": "45°N–90°N",
+        "mean_difference": -0.409886116406401,
+        "ci_low": -0.430748839703446,
+        "ci_high": -0.389023393109356,
+        "p_adjusted": 5.603e-12,
+        "significant": true
+      }
+    ]
+  },
+  "chi_square": {
+    "outcome": "depth_class",
+    "factor": "latitude_band",
+    "alpha": 0.05,
+    "observed": [
+      {
+        "depth_class": "≤ 1 km",
+        "90°S–45°S": 2284,
+        "45°S–0°": 6212,
+        "0°–45°N": 5558,
+        "45°N–90°N": 2219
+      },
+      {
+        "depth_class": "> 1 km",
+        "90°S–45°S": 84,
+        "45°S–0°": 979,
+        "0°–45°N": 669,
+        "45°N–90°N": 60
+      }
+    ],
+    "column_percent": [
+      {
+        "depth_class": "≤ 1 km",
+        "90°S–45°S": 96.45270270270271,
+        "45°S–0°": 86.38575997774997,
+        "0°–45°N": 89.25646378673518,
+        "45°N–90°N": 97.36726634488811
+      },
+      {
+        "depth_class": "> 1 km",
+        "90°S–45°S": 3.547297297297297,
+        "45°S–0°": 13.614240022250035,
+        "0°–45°N": 10.743536213264814,
+        "45°N–90°N": 2.632733655111891
+      }
+    ],
+    "chi2": 357.6140223873133,
+    "dof": 3,
+    "p_value": 3.349333655394264e-77,
+    "cramers_v": 0.14069811752854414,
+    "min_expected": 226.07074453362856,
+    "comparisons": 6,
+    "pairwise": [
+      {
+        "index": 0,
+        "group_a": "90°S–45°S",
+        "group_b": "45°S–0°",
+        "chi2": 182.6547100233155,
+        "p_value": 1.27588729344742e-41,
+        "p_adjusted": 7.65532376068453e-41,
+        "significant": true
+      },
+      {
+        "index": 1,
+        "group_a": "90°S–45°S",
+        "group_b": "0°–45°N",
+        "chi2": 111.1464965144944,
+        "p_value": 5.49558496729346e-26,
+        "p_adjusted": 3.29735098037608e-25,
+        "significant": true
+      },
+      {
+        "index": 2,
+        "group_a": "90°S–45°S",
+        "group_b": "45°N–90°N",
+        "chi2": 3.234909395524088,
+        "p_value": 0.072084290561902,
+        "p_adjusted": 0.43250574337141,
+        "significant": false
+      },
+      {
+        "index": 3,
+        "group_a": "45°S–0°",
+        "group_b": "0°–45°N",
+        "chi2": 25.526956770082627,
+        "p_value": 4.36245083e-07,
+        "p_adjusted": 2.617470496e-06,
+        "significant": true
+      },
+      {
+        "index": 4,
+        "group_a": "45°S–0°",
+        "group_b": "45°N–90°N",
+        "chi2": 213.65486755728023,
+        "p_value": 2.19032833420392e-48,
+        "p_adjusted": 1.31419700052235e-47,
+        "significant": true
+      },
+      {
+        "index": 5,
+        "group_a": "0°–45°N",
+        "group_b": "45°N–90°N",
+        "chi2": 140.06724964425734,
+        "p_value": 2.57340312998561e-32,
+        "p_adjusted": 1.54404187799137e-31,
+        "significant": true
+      }
+    ]
+  },
+  "moderation": {
+    "x": "diameter_km",
+    "y": "depth_km",
+    "moderator": "latitude_band",
+    "alpha": 0.05,
+    "overall": {
+      "x": "diameter_km",
+      "y": "depth_km",
+      "alpha": 0.05,
+      "n": 18065,
+      "pearson_r": 0.7145968898131662,
+      "pearson_p": 0.0,
+      "ci_low": 0.7073857402838777,
+      "ci_high": 0.7216592993405682,
+      "r_squared": 0.5106487149306503,
+      "spearman_rho": 0.6694502709437277,
+      "spearman_p": 0.0,
+      "slope": 0.044426589653934555,
+      "intercept": 0.15275136052931615,
+      "slope_stderr": 0.0003235916305921223,
+      "intercept_stderr": 0.003314422502858798,
+      "residual_std": 0.26248266949101007
+    },
+    "by_group": [
+      {
+        "latitude_band": "90°S–45°S",
+        "n": 2368,
+        "pearson_r": 0.859422226549725,
+        "ci_low": 0.848515535214116,
+        "ci_high": 0.869599045442016,
+        "slope": 0.045806319581615,
+        "slope_stderr": 0.000560220228729,
+        "intercept": -0.07332332176796
+      },
+      {
+        "latitude_band": "45°S–0°",
+        "n": 7191,
+        "pearson_r": 0.77707461970686,
+        "ci_low": 0.76775060123018,
+        "ci_high": 0.786069611268559,
+        "slope": 0.044083455563397,
+        "slope_stderr": 0.000421125223072,
+        "intercept": 0.269410390848667
+      },
+      {
+        "latitude_band": "0°–45°N",
+        "n": 6227,
+        "pearson_r": 0.683491366670118,
+        "ci_low": 0.670027907127388,
+        "ci_high": 0.69650532321091,
+        "slope": 0.037710688863522,
+        "slope_stderr": 0.000510457961411,
+        "intercept": 0.261446012003543
+      },
+      {
+        "latitude_band": "45°N–90°N",
+        "n": 2279,
+        "pearson_r": 0.844695876669011,
+        "ci_low": 0.8325100335337,
+        "ci_high": 0.856064768230352,
+        "slope": 0.04373409271155,
+        "slope_stderr": 0.000580753871285,
+        "intercept": -0.115095044876436
+      }
+    ],
+    "slopes_f": 49.26326272643144,
+    "slopes_df_between": 3,
+    "slopes_df_within": 18057,
+    "slopes_p": 1.06265777428891e-31,
+    "correlations_chi2": 494.46980589723887,
+    "correlations_dof": 3,
+    "correlations_p": 7.535837414258767e-107
+  },
+  "deep_share": {
+    "90°S–45°S": 0.03547297297297297,
+    "45°S–0°": 0.13614240022250035,
+    "0°–45°N": 0.10743536213264815,
+    "45°N–90°N": 0.02632733655111891
+  }
+}
