@@ -50,4 +50,4 @@ jobs:
         run: mars-crater-analysis run --output reports --excel
 
       - name: Committed reference tables are up to date
-        run: diff -r reports/tables docs/reference/tables
+        run: python scripts/compare_tables.py reports/tables docs/reference/tables

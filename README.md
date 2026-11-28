@@ -149,6 +149,7 @@ described in [`docs/methodology.md`](docs/methodology.md).
 ```text
 mars-crater-analysis/
 ├── src/mars_crater_analysis/    the package
+├── scripts/                     compare_tables.py, the CI check of the reference tables
 ├── tests/                       85 tests: unit, cross-checks against statsmodels, published results
 ├── data/raw/                    marscrater_pds.csv, unchanged
 ├── docs/

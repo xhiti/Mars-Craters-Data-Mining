@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install lint format test profile run reference clean
+.PHONY: help install lint format test profile run reference check-reference clean
 
 help: ## Show this help
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -26,6 +26,10 @@ run: ## Run every analysis and write the results to reports/
 
 reference: ## Regenerate the committed reference results in docs/reference/
 	mars-crater-analysis run --output docs/reference
+
+check-reference: ## Check that docs/reference/ matches a fresh run
+	mars-crater-analysis run --output reports --no-figures
+	python scripts/compare_tables.py reports/tables docs/reference/tables
 
 clean: ## Remove caches and run outputs
 	rm -rf reports .pytest_cache .ruff_cache .coverage htmlcov build dist

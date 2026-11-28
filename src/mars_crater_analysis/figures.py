@@ -51,7 +51,7 @@ _STYLE = {
     "axes.labelcolor": INK_MUTED,
     "axes.titlecolor": INK,
     "axes.titlesize": 10,
-    "axes.titleweight": "semibold",
+    "axes.titleweight": "bold",
     "axes.titlelocation": "left",
     "axes.titlepad": 8,
     "axes.edgecolor": BASELINE,
@@ -258,7 +258,7 @@ def latitude_bands(anova: AnovaResult, deep_share: pd.Series, spec: StudySpec, p
             x=0.01,
             ha="left",
             fontsize=11,
-            fontweight="semibold",
+            fontweight="bold",
         )
         return _save(figure, path)
 
@@ -309,7 +309,7 @@ def moderation_panels(sample: pd.DataFrame, by_group: pd.DataFrame, path: Path) 
             x=0.01,
             ha="left",
             fontsize=11,
-            fontweight="semibold",
+            fontweight="bold",
         )
         return _save(figure, path)
 
@@ -359,6 +359,6 @@ def distributions(diameter_bins: pd.DataFrame, depth_bins: pd.DataFrame, path: P
             x=0.01,
             ha="left",
             fontsize=11,
-            fontweight="semibold",
+            fontweight="bold",
         )
         return _save(figure, path)
