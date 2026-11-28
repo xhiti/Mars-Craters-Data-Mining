@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mars-crater-analysis"
+version = "2.0.0"
+description = "Reproducible statistical analysis of the Robbins & Hynek (2012) Mars crater catalogue: how crater depth relates to diameter and latitude."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Mexhit Kurti" }]
+keywords = ["mars", "impact-craters", "statistics", "anova", "chi-square", "correlation", "planetary-science"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+dev = [
+    "openpyxl>=3.1",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "statsmodels>=0.14",
+]
+
+[project.scripts]
+mars-crater-analysis = "mars_crater_analysis.cli:main"
+
+[project.urls]
+Repository = "https://github.com/xhiti/mars-crater-analysis"
+Changelog = "https://github.com/xhiti/mars-crater-analysis/blob/master/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mars_crater_analysis"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # import order
+    "B",    # likely bugs
+    "UP",   # modern syntax
+    "SIM",  # simplifications
+    "N",    # naming
+    "PT",   # pytest style
+    "NPY",  # numpy
+    "PD",   # pandas
+    "RUF",  # ruff's own
+]
+# Typographic characters used on purpose in figure labels and the generated report.
+allowed-confusables = ["–", "×", "α", "ρ", "χ", "η", "²"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::FutureWarning"]
+
+[tool.coverage.run]
+source = ["mars_crater_analysis"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

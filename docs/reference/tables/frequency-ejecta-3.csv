@@ -1,0 +1,17 @@
+ejecta_3,count,percent,cumulative_percent
+Pin-Cushion,349,26.9915,26.9915
+Small-Crown,264,20.4176,47.4091
+Pseudo-Butterfly,118,9.12606,56.5352
+Inner is Pin-Cushion,87,6.72854,63.2637
+Butterfly,76,5.8778,69.1415
+Inner is Small-Crown,66,5.10441,74.2459
+Sandbar,58,4.48569,78.7316
+Outer is Splash,56,4.33101,83.0626
+Pseudo-Small-Crown,56,4.33101,87.3937
+Splash,55,4.25367,91.6473
+Rectangular,38,2.9389,94.5862
+Pseudo-Rectangular,26,2.01083,96.5971
+Bumblebee,18,1.39211,97.9892
+Outer is Pseudo-Butterfly,4,0.309358,98.2985
+Outer is Butterfly,4,0.309358,98.6079
+Other,18,1.39211,100
