@@ -88,7 +88,8 @@ reports/
 └── figures/          5 PNG figures
 ```
 
-Every choice that shapes the sample is an option, so its effect can be checked by changing it:
+Every sample rule except the positive-depth rule (a depth of 0 means "not measured") is an
+option, so its effect can be checked by changing it:
 
 | Option | Default | Meaning |
 | --- | --- | --- |
